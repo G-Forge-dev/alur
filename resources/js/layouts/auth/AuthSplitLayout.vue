@@ -14,34 +14,85 @@ defineProps<{
 
 <template>
     <div
-        class="relative grid h-dvh flex-col items-center justify-center px-8 sm:px-0 lg:max-w-none lg:grid-cols-2 lg:px-0"
+        class="grid min-h-svh lg:grid-cols-[minmax(0,1.05fr)_minmax(400px,0.95fr)]"
     >
-        <div
-            class="relative hidden h-full flex-col bg-muted p-10 text-white lg:flex dark:border-r"
+        <aside
+            class="relative hidden flex-col justify-between overflow-hidden bg-ink px-12 py-10 text-paper lg:flex"
         >
-            <div class="absolute inset-0 bg-zinc-900" />
             <Link
                 :href="home()"
-                class="relative z-20 flex items-center text-lg font-medium"
+                class="relative z-10 inline-flex w-fit items-center gap-3"
             >
-                <AppLogoIcon class="mr-2 size-8 fill-current text-white" />
-                {{ name }}
+                <span
+                    class="flex size-9 items-center justify-center rounded-[10px] bg-brand text-white"
+                >
+                    <AppLogoIcon class="size-5" />
+                </span>
+                <span class="flex flex-col">
+                    <span class="text-lg leading-tight font-semibold">{{
+                        name
+                    }}</span>
+                    <span
+                        class="font-mono text-[9px] leading-tight tracking-[0.16em] text-paper/45 uppercase"
+                        >Papan kerja</span
+                    >
+                </span>
             </Link>
-        </div>
-        <div class="lg:p-8">
-            <div
-                class="mx-auto flex w-full flex-col justify-center space-y-6 sm:w-[350px]"
-            >
-                <div class="flex flex-col space-y-2 text-center">
-                    <h1 class="text-xl font-medium tracking-tight" v-if="title">
-                        {{ title }}
-                    </h1>
-                    <p class="text-sm text-muted-foreground" v-if="description">
-                        {{ description }}
-                    </p>
-                </div>
-                <slot />
+
+            <div class="relative z-10 max-w-[520px]">
+                <p
+                    class="text-[44px] leading-[1.02] font-semibold tracking-[-0.035em]"
+                >
+                    Alur kerja yang terlihat, dari kolom pertama sampai selesai.
+                </p>
+                <p class="mt-6 max-w-[38ch] text-sm leading-6 text-paper/60">
+                    Board, kartu, tenggat, dan komentar dalam satu tempat.
+                </p>
+                <div class="mt-10 h-px w-32 bg-brand" />
             </div>
-        </div>
+
+            <p
+                class="relative z-10 font-mono text-[9px] tracking-[0.18em] text-paper/35 uppercase"
+            >
+                Laravel · Inertia · Vue
+            </p>
+        </aside>
+
+        <main
+            class="flex items-center justify-center bg-paper px-6 py-10 sm:px-10"
+        >
+            <div class="page-enter w-full max-w-[400px]">
+                <Link
+                    :href="home()"
+                    class="mb-10 inline-flex items-center gap-2.5 lg:hidden"
+                >
+                    <span
+                        class="flex size-8 items-center justify-center rounded-[8px] bg-brand text-white"
+                    >
+                        <AppLogoIcon class="size-4.5" />
+                    </span>
+                    <span class="text-lg font-semibold tracking-[-0.02em]">{{
+                        name
+                    }}</span>
+                </Link>
+
+                <h1
+                    class="text-[34px] leading-[1.05] font-semibold tracking-[-0.035em]"
+                >
+                    {{ title }}
+                </h1>
+                <p
+                    class="mt-3 max-w-[42ch] text-sm leading-6 text-muted-foreground"
+                >
+                    {{ description }}
+                </p>
+
+                <div class="register-rule mt-7 h-px w-full bg-brand" />
+
+                <div class="mt-8">
+                    <slot />
+                </div>
+            </div>
+        </main>
     </div>
 </template>

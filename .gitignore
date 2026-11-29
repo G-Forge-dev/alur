@@ -44,7 +44,11 @@ yarn-error.log
 /opencode.json
 /opencode.jsonc
 
-/.impeccable
+/.impeccable/config.local.json
+/.impeccable/questions/
+/.impeccable/review/
+/.impeccable/mocks/
+/.impeccable/critique/
 
 /.github/agents
 /.github/hooks

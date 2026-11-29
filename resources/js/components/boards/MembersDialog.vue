@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import { router, useForm, usePage } from '@inertiajs/vue3';
-import { Mail, Trash2, UserPlus } from '@lucide/vue';
+import { Trash2, UserPlus } from '@lucide/vue';
 import { computed, ref } from 'vue';
+import RoleTag from '@/components/boards/RoleTag.vue';
 import InputError from '@/components/InputError.vue';
 import {
     AlertDialog,
@@ -13,7 +14,6 @@ import {
     AlertDialogHeader,
     AlertDialogTitle,
 } from '@/components/ui/alert-dialog';
-import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -85,11 +85,11 @@ function removeMember(): void {
 
 <template>
     <Dialog v-model:open="isOpen">
-        <DialogContent class="sm:max-w-lg">
-            <DialogHeader>
-                <DialogTitle>Anggota Board</DialogTitle>
+        <DialogContent class="border-rule bg-paper sm:max-w-lg">
+            <DialogHeader class="space-y-1.5">
+                <DialogTitle>Anggota papan</DialogTitle>
                 <DialogDescription>
-                    Undang pengguna terdaftar dan kelola akses board.
+                    Undang pengguna terdaftar dan kelola akses papan ini.
                 </DialogDescription>
             </DialogHeader>
 
@@ -104,59 +104,71 @@ function removeMember(): void {
                         class="sm:flex-1"
                     />
                     <Button type="submit" :disabled="inviteForm.processing">
-                        <UserPlus />
+                        <UserPlus class="size-4" />
                         Undang
                     </Button>
                 </div>
                 <InputError :message="inviteForm.errors.email" />
             </form>
 
-            <div class="space-y-2">
-                <h3 class="text-sm font-medium">
-                    {{ members.length }} anggota
-                </h3>
-                <ul class="divide-y rounded-lg border">
+            <div>
+                <div
+                    class="flex items-baseline justify-between border-t border-rule pt-4"
+                >
+                    <h3 class="text-sm font-medium">Daftar anggota</h3>
+                    <span
+                        class="font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase"
+                    >
+                        {{ members.length }}
+                    </span>
+                </div>
+
+                <ul class="mt-2 divide-y divide-rule border-t border-rule">
                     <li
                         v-for="member in members"
                         :key="member.id"
-                        class="flex items-center justify-between gap-3 p-3"
+                        class="flex items-center justify-between gap-3 py-3.5"
                     >
-                        <div class="min-w-0">
-                            <div class="flex flex-wrap items-center gap-2">
-                                <span class="truncate text-sm font-medium">
-                                    {{ member.name }}
-                                </span>
-                                <Badge
-                                    :variant="
-                                        member.role === 'owner'
-                                            ? 'default'
-                                            : 'secondary'
-                                    "
-                                >
-                                    {{
-                                        member.role === 'owner'
-                                            ? 'Pemilik'
-                                            : 'Anggota'
-                                    }}
-                                </Badge>
-                            </div>
-                            <p
-                                class="flex items-center gap-1 truncate text-xs text-muted-foreground"
+                        <div class="flex min-w-0 items-center gap-3">
+                            <span
+                                class="flex size-8 shrink-0 items-center justify-center rounded-[6px] border border-rule bg-card font-mono text-[10px] text-ink"
                             >
-                                <Mail class="size-3" />
-                                {{ member.email }}
-                            </p>
+                                {{
+                                    member.name
+                                        .split(' ')
+                                        .map((part) => part[0])
+                                        .slice(0, 2)
+                                        .join('')
+                                        .toUpperCase()
+                                }}
+                            </span>
+                            <div class="min-w-0">
+                                <p class="truncate text-[13px] font-medium">
+                                    {{ member.name }}
+                                </p>
+                                <p
+                                    class="truncate font-mono text-[10px] text-muted-foreground"
+                                >
+                                    {{ member.email }}
+                                </p>
+                            </div>
                         </div>
 
-                        <Button
-                            v-if="member.id !== currentUserId"
-                            variant="ghost"
-                            size="icon-sm"
-                            :aria-label="`Hapus ${member.name}`"
-                            @click="askToRemove(member)"
-                        >
-                            <Trash2 class="text-destructive" />
-                        </Button>
+                        <div class="flex shrink-0 items-center gap-2">
+                            <RoleTag
+                                :role="member.role"
+                                class="hidden sm:inline-flex"
+                            />
+                            <Button
+                                v-if="member.id !== currentUserId"
+                                variant="ghost"
+                                size="icon-sm"
+                                :aria-label="`Hapus ${member.name}`"
+                                @click="askToRemove(member)"
+                            >
+                                <Trash2 class="text-destructive" />
+                            </Button>
+                        </div>
                     </li>
                 </ul>
             </div>
@@ -164,7 +176,7 @@ function removeMember(): void {
     </Dialog>
 
     <AlertDialog v-model:open="isRemoveDialogOpen">
-        <AlertDialogContent>
+        <AlertDialogContent class="border-rule bg-paper">
             <AlertDialogHeader>
                 <AlertDialogTitle>
                     Hapus {{ memberToRemove?.name }} dari board?
@@ -177,10 +189,10 @@ function removeMember(): void {
             <AlertDialogFooter>
                 <AlertDialogCancel>Batal</AlertDialogCancel>
                 <AlertDialogAction
-                    class="bg-destructive text-white hover:bg-destructive/90"
+                    class="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     @click="removeMember"
                 >
-                    Hapus Anggota
+                    Hapus anggota
                 </AlertDialogAction>
             </AlertDialogFooter>
         </AlertDialogContent>

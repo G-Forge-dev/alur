@@ -25,10 +25,7 @@ defineProps<{
 <template>
     <Head title="Daftar" />
 
-    <div
-        v-if="status"
-        class="mb-4 text-center text-sm font-medium text-green-600"
-    >
+    <div v-if="status" class="mb-4 text-center text-sm font-medium text-sage">
         {{ status }}
     </div>
 
