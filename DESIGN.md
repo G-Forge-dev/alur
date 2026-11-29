@@ -160,7 +160,7 @@ The palette is a print palette: warm paper, ink, a stone rule, and a vermilion r
 
 ### Hierarchy
 
-- **Display** (600, 56px/0.94, -0.035em): The board index masthead and the auth statement. One per view.
+- **Display** (600, 56px/0.94, -0.035em): The board index masthead; the auth statement uses the same voice at 44px. One per view.
 - **Headline** (600, 52px/0.95, -0.035em): The board name on the kanban surface; wraps at 18ch on narrow screens.
 - **Title** (600, 26px/1.05, -0.03em): Page and section titles in settings and dialogs.
 - **Body** (400, 14px/1.5): Descriptions, comments, and form copy. Measures stay under 75ch; long prose uses 65–70ch.
@@ -190,7 +190,7 @@ This system is flat. Depth comes from the paper/sheet relationship, 1px rules, a
 
 ## Shapes
 
-Controls use a 6px radius; sheets, dialogs, lanes, and cards use 12px; small tags use 4px. Buttons, inputs, and selects share the same compact 6px corner so the form language stays consistent. Pills are reserved for nothing in this system; even role and overdue tags are small rectangles with a crisp edge. Borders are always 1px except the intentional 2px header rule inside a lane.
+Controls use a 6px radius; sheets, dialogs, lanes, and cards use 12px; small tags use 4px. Buttons, inputs, and selects share the same compact 6px corner so the form language stays consistent. Pills are reserved for nothing in this system; even role and overdue tags are small rectangles with a crisp edge. Borders are always 1px, including the rule that closes a lane header.
 
 **The Crisp Edge Rule.** If an element needs a status color, it gets a border or a small square marker, not a rounded capsule.
 
