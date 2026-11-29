@@ -2,7 +2,7 @@
 
 Alur adalah aplikasi manajemen tugas ala kanban (Trello mini) untuk tim kecil. Buat board, atur kolom, lalu pindahkan kartu tugas dengan drag and drop atau lewat pilihan kolom di dialog kartu. Setiap kartu punya tenggat dan thread komentar, sementara anggota board bisa diundang lewat email dengan peran **Owner** dan **Member** yang berbeda.
 
-**Live demo:** _belum di-deploy — lihat [Deploy ke Render + Neon](#deploy-ke-render--neon)._
+**Live demo:** [https://alur.onrender.com](https://alur.onrender.com)
 
 ## Screenshot
 
@@ -82,7 +82,7 @@ npm run types:check
 ## Deploy ke Render + Neon
 
 1. Push repositori ini ke GitHub.
-2. Buat project di [Neon](https://neon.com), lalu salin connection string PostgreSQL dan tambahkan `?sslmode=require` bila belum ada.
+2. Buat project di [Neon](https://neon.com), lalu salin connection string PostgreSQL dan tambahkan `?sslmode=require` bila belum ada. Gunakan host koneksi **langsung** Neon (tanpa `-pooler`) untuk `DATABASE_URL`; host pooler bermasalah dengan transaksi database cache/session Laravel.
 3. Di [Render](https://render.com), buat **Web Service** dengan runtime **Docker**, region **Singapore**, dan plan **Free**.
 4. Isi environment variable berikut:
 
@@ -95,7 +95,7 @@ npm run types:check
     | `APP_URL`       | `https://<nama-service>.onrender.com`              |
     | `APP_LOCALE`    | `id`                                               |
     | `DB_CONNECTION` | `pgsql`                                            |
-    | `DATABASE_URL`  | Connection string Neon                             |
+    | `DATABASE_URL`  | Connection string Neon langsung (tanpa `-pooler`)  |
 
 5. Deploy. `Dockerfile` membangun asset non-SSR di stage Node/PHP, lalu menjalankan `migrate --force` dan `db:seed --force` saat container mulai.
 
