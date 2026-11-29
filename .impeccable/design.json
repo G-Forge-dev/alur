@@ -1,0 +1,379 @@
+{
+    "schemaVersion": 2,
+    "generatedAt": "2026-11-29T05:48:10.921664+00:00",
+    "title": "Design System: Alur",
+    "extensions": {
+        "colorMeta": {
+            "paper": {
+                "role": "neutral",
+                "displayName": "Bone Paper",
+                "canonical": "#F4EFE4",
+                "tonalRamp": [
+                    "#2C2821",
+                    "#55482A",
+                    "#7F6734",
+                    "#B5944A",
+                    "#CBB480",
+                    "#DFD0AF",
+                    "#EBE4D6",
+                    "#F4F3F0"
+                ]
+            },
+            "paper-soft": {
+                "role": "neutral",
+                "displayName": "Soft Paper",
+                "canonical": "#EBE4D6",
+                "tonalRamp": [
+                    "#2B2822",
+                    "#51462E",
+                    "#78633B",
+                    "#AB8E54",
+                    "#C4B087",
+                    "#DACDB4",
+                    "#E9E3D8",
+                    "#F4F3F1"
+                ]
+            },
+            "card": {
+                "role": "neutral",
+                "displayName": "Sheet",
+                "canonical": "#FBF8F0",
+                "tonalRamp": [
+                    "#2E2A1E",
+                    "#5D4D22",
+                    "#8D7126",
+                    "#C9A136",
+                    "#D9BD72",
+                    "#E7D6A6",
+                    "#EFE7D2",
+                    "#F5F3F0"
+                ]
+            },
+            "ink": {
+                "role": "neutral",
+                "displayName": "Ink",
+                "canonical": "#1C1B17",
+                "tonalRamp": [
+                    "#282725",
+                    "#45433B",
+                    "#625E50",
+                    "#8C8773",
+                    "#AEAB9D",
+                    "#CCCAC1",
+                    "#E3E2DE",
+                    "#F3F3F2"
+                ]
+            },
+            "ink-soft": {
+                "role": "neutral",
+                "displayName": "Soft Ink",
+                "canonical": "#575247",
+                "tonalRamp": [
+                    "#282725",
+                    "#45423B",
+                    "#625D50",
+                    "#8C8473",
+                    "#AFA99D",
+                    "#CDC9C1",
+                    "#E3E1DE",
+                    "#F3F2F2"
+                ]
+            },
+            "rule": {
+                "role": "neutral",
+                "displayName": "Rule",
+                "canonical": "#D4CABA",
+                "tonalRamp": [
+                    "#292723",
+                    "#4C4234",
+                    "#6E5E45",
+                    "#9D8662",
+                    "#BAAB91",
+                    "#D4CABA",
+                    "#E6E2DB",
+                    "#F3F2F1"
+                ]
+            },
+            "brand": {
+                "role": "primary",
+                "displayName": "Vermilion Registration",
+                "canonical": "#B23A2B",
+                "tonalRamp": [
+                    "#2E201E",
+                    "#5F2821",
+                    "#902F23",
+                    "#CD4332",
+                    "#DC7B6F",
+                    "#E9ACA5",
+                    "#EFD5D1",
+                    "#F5F0F0"
+                ]
+            },
+            "brand-dark": {
+                "role": "primary",
+                "displayName": "Vermilion Registration Dark",
+                "canonical": "#D45543",
+                "tonalRamp": [
+                    "#2F201E",
+                    "#602820",
+                    "#912F21",
+                    "#D0432F",
+                    "#DE7C6E",
+                    "#EAACA4",
+                    "#F0D5D1",
+                    "#F5F0EF"
+                ]
+            },
+            "brand-soft": {
+                "role": "secondary",
+                "displayName": "Vermilion Wash",
+                "canonical": "#EBD9D1",
+                "tonalRamp": [
+                    "#2C2421",
+                    "#54382C",
+                    "#7C4C36",
+                    "#B26C4D",
+                    "#C99883",
+                    "#DDBEB1",
+                    "#EADDD7",
+                    "#F4F2F0"
+                ]
+            },
+            "sidebar": {
+                "role": "neutral",
+                "displayName": "Sidebar Ink",
+                "canonical": "#1A1915",
+                "tonalRamp": [
+                    "#282725",
+                    "#45433A",
+                    "#635F50",
+                    "#8D8872",
+                    "#AFAB9C",
+                    "#CDCAC1",
+                    "#E3E2DE",
+                    "#F3F3F2"
+                ]
+            },
+            "sidebar-foreground": {
+                "role": "neutral",
+                "displayName": "Sidebar Paper",
+                "canonical": "#EDE6D8",
+                "tonalRamp": [
+                    "#2B2821",
+                    "#53462D",
+                    "#7A6438",
+                    "#AE8F51",
+                    "#C7B185",
+                    "#DCCEB2",
+                    "#E9E3D7",
+                    "#F4F3F1"
+                ]
+            },
+            "destructive": {
+                "role": "tertiary",
+                "displayName": "Deep Oxblood",
+                "canonical": "#8E241B",
+                "tonalRamp": [
+                    "#2F1F1D",
+                    "#62221D",
+                    "#96261D",
+                    "#D63629",
+                    "#E27369",
+                    "#EDA7A1",
+                    "#F1D2D0",
+                    "#F5F0EF"
+                ]
+            },
+            "sage": {
+                "role": "tertiary",
+                "displayName": "Field Sage",
+                "canonical": "#4E5F4A",
+                "tonalRamp": [
+                    "#252825",
+                    "#3C4639",
+                    "#52644E",
+                    "#768F70",
+                    "#9FB19B",
+                    "#C3CEC0",
+                    "#DFE3DD",
+                    "#F2F3F2"
+                ]
+            }
+        },
+        "typographyMeta": {
+            "display": {
+                "displayName": "Display",
+                "purpose": "Board index masthead and auth statement; one per view."
+            },
+            "headline": {
+                "displayName": "Headline",
+                "purpose": "Board name on the kanban surface."
+            },
+            "title": {
+                "displayName": "Title",
+                "purpose": "Settings and dialog section titles."
+            },
+            "body": {
+                "displayName": "Body",
+                "purpose": "Descriptions, comments, and form copy under 75ch."
+            },
+            "label": {
+                "displayName": "Label",
+                "purpose": "Counts, dates, breadcrumbs, and register headers."
+            }
+        },
+        "shadows": [],
+        "motion": [
+            {
+                "name": "register-draw",
+                "value": "700ms cubic-bezier(0.16, 1, 0.3, 1)",
+                "purpose": "The vermilion register line draws once on page entry."
+            },
+            {
+                "name": "page-enter",
+                "value": "360ms cubic-bezier(0.16, 1, 0.3, 1)",
+                "purpose": "A 4px page settle; content remains visible by default."
+            }
+        ],
+        "breakpoints": [
+            {
+                "name": "sm",
+                "value": "640px"
+            },
+            {
+                "name": "md",
+                "value": "768px"
+            },
+            {
+                "name": "lg",
+                "value": "1024px"
+            },
+            {
+                "name": "xl",
+                "value": "1280px"
+            }
+        ]
+    },
+    "components": [
+        {
+            "name": "Primary Button",
+            "kind": "button",
+            "refersTo": "button-primary",
+            "description": "Ink action; vermilion arrives only on hover.",
+            "html": "<button class=\"ds-btn-primary\">Board baru <span aria-hidden=\"true\">+</span></button>",
+            "css": ".ds-btn-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:36px; padding:0 16px; border:0; border-radius:6px; background:var(--ink,#1C1B17); color:var(--paper,#F4EFE4); font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif; font-size:13px; font-weight:500; cursor:pointer; transition:background .2s ease; } .ds-btn-primary:hover { background:var(--brand,#B23A2B); } .ds-btn-primary:focus-visible { outline:3px solid rgba(178,58,43,.2); outline-offset:2px; }"
+        },
+        {
+            "name": "Outline Button",
+            "kind": "button",
+            "refersTo": "button-outline",
+            "description": "Quiet secondary action with a full rule border.",
+            "html": "<button class=\"ds-btn-outline\">Anggota</button>",
+            "css": ".ds-btn-outline { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:36px; padding:0 16px; border:1px solid var(--rule,#D4CABA); border-radius:6px; background:transparent; color:var(--ink,#1C1B17); font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif; font-size:13px; font-weight:500; cursor:pointer; transition:background .2s ease,border-color .2s ease; } .ds-btn-outline:hover { background:var(--paper-soft,#EBE4D6); border-color:var(--rule-strong,#A79C88); } .ds-btn-outline:focus-visible { outline:3px solid rgba(178,58,43,.2); outline-offset:2px; }"
+        },
+        {
+            "name": "Text Input",
+            "kind": "input",
+            "refersTo": "input",
+            "description": "A sheet-coloured field with a vermilion focus edge.",
+            "html": "<input class=\"ds-input\" placeholder=\"Rilis Produk Mingguan\" />",
+            "css": ".ds-input { width:100%; height:36px; padding:0 12px; border:1px solid var(--rule,#D4CABA); border-radius:6px; background:var(--card,#FBF8F0); color:var(--ink,#1C1B17); font-family:'Instrument Sans',ui-sans-serif,system-ui,sans-serif; font-size:13px; outline:none; transition:border-color .2s ease,box-shadow .2s ease; } .ds-input::placeholder { color:var(--ink-soft,#575247); } .ds-input:focus-visible { border-color:var(--brand,#B23A2B); box-shadow:0 0 0 3px rgba(178,58,43,.2); }"
+        },
+        {
+            "name": "Role Tag",
+            "kind": "chip",
+            "refersTo": "role-tag",
+            "description": "Square marker plus mono label; no pills.",
+            "html": "<span class=\"ds-role-tag\"><span class=\"ds-role-dot ds-role-dot--owner\"></span>Pemilik</span>",
+            "css": ".ds-role-tag { display:inline-flex; align-items:center; gap:6px; padding:4px 8px; border:1px solid rgba(167,156,136,.5); border-radius:4px; color:var(--ink,#1C1B17); font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace; font-size:9px; font-weight:500; letter-spacing:.12em; text-transform:uppercase; } .ds-role-dot { display:inline-block; width:6px; height:6px; } .ds-role-dot--owner { background:var(--brand,#B23A2B); } .ds-role-dot--member { border:1px solid currentColor; }"
+        },
+        {
+            "name": "Board Lane",
+            "kind": "card",
+            "refersTo": "board-lane",
+            "description": "A full-height paper lane with a crisp header rule.",
+            "html": "<section class=\"ds-lane\"><header class=\"ds-lane-head\"><div><h2>Akan Dikerjakan</h2><p>3 kartu</p></div><button class=\"ds-lane-menu\" aria-label=\"Menu kolom\">\u2022\u2022\u2022</button></header><div class=\"ds-lane-rule\"></div><div class=\"ds-lane-empty\">Tarik kartu ke sini</div><footer class=\"ds-lane-foot\">+ Tambah kartu</footer></section>",
+            "css": ".ds-lane { display:flex; flex-direction:column; width:288px; min-height:420px; border:1px solid var(--rule,#D4CABA); border-radius:12px; background:color-mix(in srgb, var(--paper-soft,#EBE4D6) 55%, transparent); overflow:hidden; } .ds-lane-head { display:flex; align-items:flex-start; justify-content:space-between; gap:8px; padding:14px; } .ds-lane-head h2 { margin:0; color:var(--ink,#1C1B17); font-family:'Instrument Sans',sans-serif; font-size:15px; font-weight:500; line-height:1.2; } .ds-lane-head p { margin:3px 0 0; color:var(--ink-soft,#575247); font-family:ui-monospace,monospace; font-size:9px; letter-spacing:.14em; text-transform:uppercase; } .ds-lane-menu { border:0; background:transparent; color:var(--ink-soft,#575247); cursor:pointer; } .ds-lane-rule { height:1px; background:rgba(28,27,23,.25); } .ds-lane-empty { margin:12px; padding:24px 8px; border:1px solid var(--rule,#D4CABA); border-radius:8px; background:var(--card,#FBF8F0); color:var(--ink-soft,#575247); font-family:ui-monospace,monospace; font-size:9px; letter-spacing:.12em; text-align:center; text-transform:uppercase; } .ds-lane-foot { margin-top:auto; padding:12px 14px; border-top:1px solid rgba(212,202,186,.8); color:var(--ink-soft,#575247); font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; }"
+        },
+        {
+            "name": "Register Row",
+            "kind": "custom",
+            "refersTo": "register-row",
+            "description": "The boards index: a typographic entry, not a card.",
+            "html": "<a class=\"ds-register-row\" href=\"#\"><span class=\"ds-register-name\">Rilis Produk Mingguan</span><span class=\"ds-register-meta\">7 kartu \u00b7 2 anggota</span><span class=\"ds-register-arrow\">\u2197</span></a>",
+            "css": ".ds-register-row { display:grid; grid-template-columns:1fr auto 20px; align-items:center; gap:16px; padding:20px 0; border-bottom:1px solid var(--rule,#D4CABA); color:var(--ink,#1C1B17); text-decoration:none; transition:background .2s ease; } .ds-register-row:hover { background:color-mix(in srgb, var(--brand-soft,#EBD9D1) 30%, transparent); } .ds-register-name { font-family:'Instrument Sans',sans-serif; font-size:28px; font-weight:500; letter-spacing:-.02em; } .ds-register-row:hover .ds-register-name { color:var(--brand,#B23A2B); } .ds-register-meta { color:var(--ink-soft,#575247); font-family:ui-monospace,monospace; font-size:10px; letter-spacing:.12em; text-transform:uppercase; } .ds-register-arrow { color:var(--rule-strong,#A79C88); font-size:18px; }"
+        },
+        {
+            "name": "Register Rule",
+            "kind": "custom",
+            "refersTo": "register-row",
+            "description": "The 1px signature line that draws under a masthead.",
+            "html": "<div class=\"ds-register-rule\" role=\"presentation\"></div>",
+            "css": ".ds-register-rule { width:100%; height:1px; background:var(--brand,#B23A2B); transform-origin:left center; animation:ds-register-draw .7s cubic-bezier(.16,1,.3,1) both; } @keyframes ds-register-draw { from { transform:scaleX(0); } to { transform:scaleX(1); } } @media (prefers-reduced-motion: reduce) { .ds-register-rule { animation:none; } }"
+        }
+    ],
+    "narrative": {
+        "northStar": "The Working Register",
+        "overview": "Alur should read like a well-kept working document: warm paper, dense but legible entries, thin rules that carry structure, and one vermilion signal that marks the live edge. The board is the product, so expression is spent on hierarchy, typographic scale, and the register rule rather than ornamental surfaces. The interface is flat by construction. Ink navigation is the only large dark field; the working area stays paper. Cards are slips inside a lane, not nested dashboards. Metadata is set in a small monospace voice for counts, dates, and labels, while Instrument Sans carries names and actions.",
+        "keyCharacteristics": [
+            "Warm bone paper with near-black ink.",
+            "One vermilion signal for active state, focus, the register rule, and overdue information.",
+            "Hairline rules, tabular figures, and index-like alignment.",
+            "Flat surfaces with borders; no atmospheric shadows.",
+            "A 240px ink rail and a document-like masthead."
+        ],
+        "rules": [
+            {
+                "name": "The Red Ruling Rule",
+                "body": "Vermilion is a signal, not a surface: active navigation, focus, the register rule, and overdue states. A screen with vermilion fields or decorative red blocks has left the system.",
+                "section": "colors"
+            },
+            {
+                "name": "The Paper Ground Rule",
+                "body": "The working field stays paper. Dark ink is reserved for the rail and for type, never for whole content panels except dialogs and the auth split.",
+                "section": "colors"
+            },
+            {
+                "name": "The Two Voice Rule",
+                "body": "Instrument Sans carries names, actions, and prose; monospace carries figures, dates, and index labels. A monospace heading is a costume and is not part of this system.",
+                "section": "typography"
+            },
+            {
+                "name": "The Tight Display Rule",
+                "body": "Display and headline tracking stop at -0.035em. Body copy never inherits display tracking.",
+                "section": "typography"
+            },
+            {
+                "name": "The Working Measure Rule",
+                "body": "Prose stays below 75ch and headings stay below 18ch on mobile; if a line runs wider than that, it is a layout bug, not density.",
+                "section": "layout"
+            },
+            {
+                "name": "The One Layer Rule",
+                "body": "A surface has either a border or a shadow, never both. Overlays may darken the field; they do not add ambient halos.",
+                "section": "elevation"
+            },
+            {
+                "name": "The Crisp Edge Rule",
+                "body": "If an element needs a status color, it gets a border or a small square marker, not a rounded capsule.",
+                "section": "shapes"
+            }
+        ],
+        "dos": [
+            "Do use the warm paper ground and one vermilion signal in every new surface.",
+            "Do align counts and dates to tabular figures and right-aligned data columns.",
+            "Do keep sections separated by 1px rules and whitespace rather than nested cards.",
+            "Do use the register rule to connect a masthead to its data; one per surface.",
+            "Do use Instrument Sans for names and mono only for measurement, time, or index labels.",
+            "Do keep the primary action in ink and let vermilion appear on hover, focus, and state."
+        ],
+        "donts": [
+            "Don't add soft shadows, glows, gradients, or glass to working surfaces.",
+            "Don't use vermilion as a large background field or as decoration.",
+            "Don't turn role or state labels into pills; keep the 4px tag.",
+            "Don't use monospace for headings or long prose.",
+            "Don't add a second accent colour to distinguish boards or columns; structure and labels do that work.",
+            "Don't replace the 12px lane and sheet radius with fully square panels or large pills."
+        ]
+    }
+}

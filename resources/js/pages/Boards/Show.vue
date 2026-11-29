@@ -1,10 +1,18 @@
 <script setup lang="ts">
-import { Head, router, useForm } from '@inertiajs/vue3';
-import { MoreHorizontal, Pencil, Plus, Trash2, Users } from '@lucide/vue';
+import { Head, Link, router, useForm } from '@inertiajs/vue3';
+import {
+    ArrowLeft,
+    MoreHorizontal,
+    Pencil,
+    Plus,
+    Trash2,
+    UserPlus,
+} from '@lucide/vue';
 import { computed, ref, watch } from 'vue';
 import BoardColumn from '@/components/boards/BoardColumn.vue';
 import CardDialog from '@/components/boards/CardDialog.vue';
 import MembersDialog from '@/components/boards/MembersDialog.vue';
+import RoleTag from '@/components/boards/RoleTag.vue';
 import InputError from '@/components/InputError.vue';
 import {
     AlertDialog,
@@ -35,6 +43,7 @@ import {
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { getInitials } from '@/composables/useInitials';
+import { isOverdue } from '@/lib/date';
 import { move as moveCard } from '@/routes/cards';
 import { store as storeColumn } from '@/routes/boards/columns';
 import {
@@ -45,6 +54,7 @@ import {
 import type {
     BoardColumn as BoardColumnType,
     BoardDetail,
+    BoardRole,
     CardChangeEvent,
 } from '@/types';
 
@@ -56,7 +66,7 @@ defineOptions({
     layout: {
         breadcrumbs: [
             {
-                title: 'Board',
+                title: 'Papan',
                 href: index(),
             },
         ],
@@ -94,6 +104,21 @@ const selectedCard = computed(() =>
     columns.value
         .flatMap((column) => column.cards)
         .find((card) => card.id === selectedCardId.value),
+);
+
+const currentRole = computed<BoardRole>(() =>
+    props.board.can.manage ? 'owner' : 'member',
+);
+
+const totalCards = computed(() =>
+    columns.value.reduce((total, column) => total + column.cards.length, 0),
+);
+
+const overdueCount = computed(
+    () =>
+        columns.value
+            .flatMap((column) => column.cards)
+            .filter((card) => isOverdue(card.deadline)).length,
 );
 
 const isCardDialogOpen = computed({
@@ -171,72 +196,112 @@ function submitColumn(): void {
 <template>
     <Head :title="board.name" />
 
-    <div class="flex h-full min-h-0 flex-1 flex-col gap-4 p-4 md:p-6">
-        <header class="flex flex-wrap items-start justify-between gap-3">
-            <div class="flex min-w-0 items-center gap-2">
-                <h1 class="truncate text-2xl font-semibold tracking-tight">
-                    {{ board.name }}
-                </h1>
-                <DropdownMenu v-if="board.can.manage">
-                    <DropdownMenuTrigger as-child>
-                        <Button
-                            variant="ghost"
-                            size="icon-sm"
-                            aria-label="Menu board"
-                        >
-                            <MoreHorizontal />
-                        </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="start">
-                        <DropdownMenuItem @select="openRenameDialog">
-                            <Pencil />
-                            Ubah nama board
-                        </DropdownMenuItem>
-                        <DropdownMenuItem
-                            variant="destructive"
-                            @select="isDeleteDialogOpen = true"
-                        >
-                            <Trash2 />
-                            Hapus board
-                        </DropdownMenuItem>
-                    </DropdownMenuContent>
-                </DropdownMenu>
-            </div>
+    <div class="page-enter flex h-full min-h-0 flex-1 flex-col">
+        <div class="px-4 md:px-8 lg:px-10">
+            <header class="pt-6 pb-5 md:pt-8">
+                <Link
+                    :href="index()"
+                    class="inline-flex items-center gap-1.5 font-mono text-[10px] tracking-[0.16em] text-muted-foreground uppercase transition-colors hover:text-brand"
+                >
+                    <ArrowLeft class="size-3.5" />
+                    Semua papan
+                </Link>
 
-            <div class="flex flex-wrap items-center gap-3">
-                <div class="flex -space-x-2">
-                    <Avatar
-                        v-for="member in board.members.slice(0, 5)"
-                        :key="member.id"
-                        :title="member.name"
-                        class="size-8 border-2 border-background"
-                    >
-                        <AvatarFallback class="text-xs">
-                            {{ getInitials(member.name) }}
-                        </AvatarFallback>
-                    </Avatar>
-                    <Avatar
-                        v-if="board.members.length > 5"
-                        class="size-8 border-2 border-background"
-                    >
-                        <AvatarFallback class="text-xs">
-                            +{{ board.members.length - 5 }}
-                        </AvatarFallback>
-                    </Avatar>
+                <div
+                    class="mt-5 flex flex-wrap items-end justify-between gap-x-8 gap-y-5"
+                >
+                    <div class="min-w-0">
+                        <div class="flex flex-wrap items-center gap-3">
+                            <h1
+                                class="max-w-[18ch] text-[36px] leading-[0.95] font-semibold tracking-[-0.035em] break-words md:text-[52px]"
+                            >
+                                {{ board.name }}
+                            </h1>
+                            <RoleTag :role="currentRole" />
+                        </div>
+                        <div
+                            class="mt-3 flex flex-wrap items-center gap-x-5 gap-y-1 font-mono text-[10px] tracking-[0.14em] text-muted-foreground uppercase"
+                        >
+                            <span>{{ board.members.length }} anggota</span>
+                            <span>{{ totalCards }} kartu</span>
+                            <span
+                                v-if="overdueCount > 0"
+                                class="text-destructive"
+                            >
+                                {{ overdueCount }} terlewat
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-3">
+                        <div class="flex -space-x-1.5">
+                            <Avatar
+                                v-for="member in board.members.slice(0, 5)"
+                                :key="member.id"
+                                :title="member.name"
+                                class="size-8 overflow-hidden rounded-[6px] border-2 border-paper bg-card"
+                            >
+                                <AvatarFallback
+                                    class="rounded-[6px] bg-paper-soft font-mono text-[10px] text-ink"
+                                >
+                                    {{ getInitials(member.name) }}
+                                </AvatarFallback>
+                            </Avatar>
+                            <Avatar
+                                v-if="board.members.length > 5"
+                                class="size-8 overflow-hidden rounded-[6px] border-2 border-paper bg-card"
+                            >
+                                <AvatarFallback
+                                    class="rounded-[6px] bg-paper-soft font-mono text-[10px] text-ink"
+                                >
+                                    +{{ board.members.length - 5 }}
+                                </AvatarFallback>
+                            </Avatar>
+                        </div>
+
+                        <Button
+                            v-if="board.can.manage"
+                            variant="outline"
+                            @click="isMembersDialogOpen = true"
+                        >
+                            <UserPlus class="size-4" />
+                            Anggota
+                        </Button>
+
+                        <DropdownMenu v-if="board.can.manage">
+                            <DropdownMenuTrigger as-child>
+                                <Button
+                                    variant="ghost"
+                                    size="icon"
+                                    aria-label="Menu board"
+                                >
+                                    <MoreHorizontal />
+                                </Button>
+                            </DropdownMenuTrigger>
+                            <DropdownMenuContent align="end">
+                                <DropdownMenuItem @select="openRenameDialog">
+                                    <Pencil />
+                                    Ubah nama board
+                                </DropdownMenuItem>
+                                <DropdownMenuItem
+                                    variant="destructive"
+                                    @select="isDeleteDialogOpen = true"
+                                >
+                                    <Trash2 />
+                                    Hapus board
+                                </DropdownMenuItem>
+                            </DropdownMenuContent>
+                        </DropdownMenu>
+                    </div>
                 </div>
 
-                <Button
-                    v-if="board.can.manage"
-                    variant="outline"
-                    @click="isMembersDialogOpen = true"
-                >
-                    <Users />
-                    Anggota
-                </Button>
-            </div>
-        </header>
+                <div class="register-rule mt-6 h-px w-full bg-brand" />
+            </header>
+        </div>
 
-        <div class="flex min-h-0 flex-1 items-start gap-4 overflow-x-auto pb-4">
+        <div
+            class="flex min-h-0 flex-1 items-stretch gap-4 overflow-x-auto px-4 pb-8 md:px-8 lg:px-10"
+        >
             <BoardColumn
                 v-for="column in columns"
                 :key="column.id"
@@ -245,13 +310,13 @@ function submitColumn(): void {
                 @open-card="openCard"
             />
 
-            <div class="w-72 shrink-0">
+            <div class="w-[288px] shrink-0 self-start">
                 <Button
                     variant="outline"
-                    class="w-full justify-start"
+                    class="h-11 w-full justify-start px-4"
                     @click="isAddColumnDialogOpen = true"
                 >
-                    <Plus />
+                    <Plus class="size-4" />
                     Kolom
                 </Button>
             </div>
@@ -273,10 +338,10 @@ function submitColumn(): void {
     />
 
     <Dialog v-model:open="isAddColumnDialogOpen">
-        <DialogContent>
+        <DialogContent class="border-rule bg-paper sm:max-w-md">
             <form class="space-y-4" @submit.prevent="submitColumn">
                 <DialogHeader>
-                    <DialogTitle>Kolom Baru</DialogTitle>
+                    <DialogTitle>Kolom baru</DialogTitle>
                     <DialogDescription>
                         Kolom baru akan muncul di ujung kanan board.
                     </DialogDescription>
@@ -286,7 +351,7 @@ function submitColumn(): void {
                     <Input
                         id="new-column-name"
                         v-model="addColumnForm.name"
-                        placeholder="Contoh: Menunggu Review"
+                        placeholder="Menunggu Review"
                         autofocus
                     />
                     <InputError :message="addColumnForm.errors.name" />
@@ -300,7 +365,7 @@ function submitColumn(): void {
                         Batal
                     </Button>
                     <Button type="submit" :disabled="addColumnForm.processing">
-                        Tambah Kolom
+                        Tambah kolom
                     </Button>
                 </DialogFooter>
             </form>
@@ -308,10 +373,10 @@ function submitColumn(): void {
     </Dialog>
 
     <Dialog v-model:open="isRenameDialogOpen">
-        <DialogContent>
+        <DialogContent class="border-rule bg-paper sm:max-w-md">
             <form class="space-y-4" @submit.prevent="submitRename">
                 <DialogHeader>
-                    <DialogTitle>Ubah Nama Board</DialogTitle>
+                    <DialogTitle>Ubah nama board</DialogTitle>
                 </DialogHeader>
                 <div class="grid gap-2">
                     <Label for="board-rename">Nama board</Label>
@@ -339,7 +404,7 @@ function submitColumn(): void {
     </Dialog>
 
     <AlertDialog v-model:open="isDeleteDialogOpen">
-        <AlertDialogContent>
+        <AlertDialogContent class="border-rule bg-paper">
             <AlertDialogHeader>
                 <AlertDialogTitle>Hapus board ini?</AlertDialogTitle>
                 <AlertDialogDescription>
@@ -350,10 +415,10 @@ function submitColumn(): void {
             <AlertDialogFooter>
                 <AlertDialogCancel>Batal</AlertDialogCancel>
                 <AlertDialogAction
-                    class="bg-destructive text-white hover:bg-destructive/90"
+                    class="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                     @click="deleteBoard"
                 >
-                    Hapus Board
+                    Hapus board
                 </AlertDialogAction>
             </AlertDialogFooter>
         </AlertDialogContent>

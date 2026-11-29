@@ -107,12 +107,18 @@ function submitCard(): void {
 
 <template>
     <section
-        class="flex max-h-full w-72 shrink-0 flex-col rounded-xl border bg-muted/40"
+        class="flex max-h-full w-[288px] shrink-0 flex-col rounded-xl border border-rule bg-paper-soft/55"
     >
-        <header class="flex items-start justify-between gap-2 p-3">
+        <header
+            class="flex items-start justify-between gap-2 px-3.5 pt-3.5 pb-3"
+        >
             <div class="min-w-0">
-                <h2 class="truncate font-medium">{{ column.name }}</h2>
-                <p class="text-xs text-muted-foreground">
+                <h2 class="truncate text-[15px] leading-tight font-medium">
+                    {{ column.name }}
+                </h2>
+                <p
+                    class="mt-1 font-mono text-[9px] tracking-[0.14em] text-muted-foreground uppercase"
+                >
                     {{ cards.length }} kartu
                 </p>
             </div>
@@ -143,26 +149,28 @@ function submitCard(): void {
             </DropdownMenu>
         </header>
 
+        <div class="h-px bg-ink/25" />
+
         <draggable
             :list="cards"
             item-key="id"
             group="board-cards"
-            class="flex min-h-16 flex-1 flex-col gap-2 overflow-y-auto px-3"
-            ghost-class="opacity-40"
+            class="flex min-h-16 flex-1 flex-col gap-2 overflow-y-auto px-2.5 py-3"
+            ghost-class="opacity-35"
             @change="emit('change', $event)"
         >
             <template #item="{ element }">
                 <button
                     type="button"
-                    class="w-full rounded-lg border bg-card p-3 text-left shadow-sm transition-colors hover:border-primary/40 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
+                    class="group w-full cursor-grab rounded-[8px] border border-rule bg-card p-3 text-left transition-colors duration-200 hover:border-rule-strong hover:bg-paper-soft/50 focus-visible:ring-2 focus-visible:ring-brand focus-visible:outline-none active:cursor-grabbing"
                     @click="emit('openCard', element.id)"
                 >
-                    <p class="line-clamp-2 text-sm font-medium">
+                    <p class="line-clamp-2 text-[13px] leading-5 font-medium">
                         {{ element.title }}
                     </p>
                     <div
                         v-if="element.deadline || element.comments.length > 0"
-                        class="mt-2 flex flex-wrap items-center gap-2"
+                        class="mt-2.5 flex flex-wrap items-center gap-2"
                     >
                         <Badge
                             v-if="element.deadline"
@@ -185,9 +193,9 @@ function submitCard(): void {
                         </Badge>
                         <span
                             v-if="element.comments.length > 0"
-                            class="flex items-center gap-1 text-xs text-muted-foreground"
+                            class="flex items-center gap-1 font-mono text-[9px] text-muted-foreground"
                         >
-                            <MessageSquare class="size-3.5" />
+                            <MessageSquare class="size-3" />
                             {{ element.comments.length }}
                         </span>
                     </div>
@@ -195,22 +203,29 @@ function submitCard(): void {
             </template>
         </draggable>
 
-        <div class="p-3">
+        <p
+            v-if="cards.length === 0"
+            class="px-4 pb-4 text-center font-mono text-[9px] tracking-[0.12em] text-muted-foreground uppercase"
+        >
+            Tarik kartu ke sini
+        </p>
+
+        <div class="border-t border-rule/80 p-2.5">
             <Button
                 variant="ghost"
-                class="w-full justify-start"
+                class="h-9 w-full justify-start px-2.5 font-mono text-[10px] tracking-[0.12em] text-muted-foreground uppercase hover:text-brand"
                 @click="isAddDialogOpen = true"
             >
-                <Plus />
+                <Plus class="size-3.5" />
                 Tambah kartu
             </Button>
         </div>
 
         <Dialog v-model:open="isRenameDialogOpen">
-            <DialogContent>
+            <DialogContent class="border-rule bg-paper sm:max-w-md">
                 <form class="space-y-4" @submit.prevent="submitRename">
                     <DialogHeader>
-                        <DialogTitle>Ubah Nama Kolom</DialogTitle>
+                        <DialogTitle>Ubah nama kolom</DialogTitle>
                     </DialogHeader>
                     <div class="grid gap-2">
                         <Label for="column-name">Nama kolom</Label>
@@ -238,7 +253,7 @@ function submitCard(): void {
         </Dialog>
 
         <AlertDialog v-model:open="isDeleteDialogOpen">
-            <AlertDialogContent>
+            <AlertDialogContent class="border-rule bg-paper">
                 <AlertDialogHeader>
                     <AlertDialogTitle>Hapus kolom ini?</AlertDialogTitle>
                     <AlertDialogDescription>
@@ -249,20 +264,20 @@ function submitCard(): void {
                 <AlertDialogFooter>
                     <AlertDialogCancel>Batal</AlertDialogCancel>
                     <AlertDialogAction
-                        class="bg-destructive text-white hover:bg-destructive/90"
+                        class="bg-destructive text-destructive-foreground hover:bg-destructive/90"
                         @click="deleteColumn"
                     >
-                        Hapus Kolom
+                        Hapus kolom
                     </AlertDialogAction>
                 </AlertDialogFooter>
             </AlertDialogContent>
         </AlertDialog>
 
         <Dialog v-model:open="isAddDialogOpen">
-            <DialogContent>
+            <DialogContent class="border-rule bg-paper sm:max-w-md">
                 <form class="space-y-4" @submit.prevent="submitCard">
                     <DialogHeader>
-                        <DialogTitle>Tambah Kartu</DialogTitle>
+                        <DialogTitle>Tambah kartu</DialogTitle>
                         <DialogDescription>
                             Masukkan judul kartu. Detail lain bisa diisi setelah
                             kartu dibuat.
@@ -273,7 +288,7 @@ function submitCard(): void {
                         <Input
                             id="card-title"
                             v-model="addForm.title"
-                            placeholder="Contoh: Review brief desain"
+                            placeholder="Review brief desain"
                             autofocus
                         />
                         <InputError :message="addForm.errors.title" />
@@ -287,7 +302,7 @@ function submitCard(): void {
                             Batal
                         </Button>
                         <Button type="submit" :disabled="addForm.processing">
-                            Tambah Kartu
+                            Tambah kartu
                         </Button>
                     </DialogFooter>
                 </form>

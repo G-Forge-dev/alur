@@ -15,16 +15,19 @@ const props = withDefaults(defineProps<Props>(), {
 
 const { getInitials } = useInitials();
 
-// Compute whether we should show the avatar image
 const showAvatar = computed(
     () => props.user.avatar && props.user.avatar !== '',
 );
 </script>
 
 <template>
-    <Avatar class="h-8 w-8 overflow-hidden rounded-lg">
+    <Avatar
+        class="size-8 overflow-hidden rounded-[6px] border border-rule-strong/50"
+    >
         <AvatarImage v-if="showAvatar" :src="user.avatar!" :alt="user.name" />
-        <AvatarFallback class="rounded-lg text-black dark:text-white">
+        <AvatarFallback
+            class="rounded-[6px] bg-brand-soft font-mono text-[10px] font-medium text-brand"
+        >
             {{ getInitials(user.name) }}
         </AvatarFallback>
     </Avatar>
